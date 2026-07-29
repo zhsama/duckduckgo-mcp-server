@@ -4,7 +4,8 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import * as DDG from "duck-duck-scrape";
+import * as DDG from "ddg-kit";
+import { DdgError } from "ddg-kit";
 
 interface DuckDuckGoSearchArgs {
   query: string;
@@ -267,13 +268,15 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     }
   } catch (error) {
     console.error("[ERROR] Request handler error:", error);
+    const errorText =
+      error instanceof DdgError
+        ? `Error [${error.code}]: ${error.message}`
+        : `Error: ${error instanceof Error ? error.message : String(error)}`;
     return {
       content: [
         {
           type: "text",
-          text: `Error: ${
-            error instanceof Error ? error.message : String(error)
-          }`,
+          text: errorText,
         },
       ],
       isError: true,

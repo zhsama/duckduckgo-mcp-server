@@ -22,13 +22,14 @@
   ],
   "scripts": {
     "build": "tsc && echo '#!/usr/bin/env node\n' | cat - build/index.js > temp && mv temp build/index.js && chmod +x build/index.js",
+    "test": "node --test",
     "prepare": "pnpm run build",
     "watch": "tsc --watch",
     "inspector": "npx @modelcontextprotocol/inspector build/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "0.6.0",
-    "duck-duck-scrape": "2.2.7",
+    "ddg-kit": "^0.1.0",
     "node-fetch": "^3.3.2"
   },
   "devDependencies": {
